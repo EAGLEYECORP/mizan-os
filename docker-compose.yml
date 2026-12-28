@@ -1,0 +1,60 @@
+# Sovereign local stack. No egress is required; all images must be pre-staged.
+# This file was NOT executed in the delivery environment (no Docker daemon).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: mizan
+      POSTGRES_USER: mizan
+      POSTGRES_PASSWORD_FILE: /run/secrets/mizan_db_password
+    secrets: [mizan_db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mizan -d mizan"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [mizan_internal]
+
+  migrate:
+    build: .
+    command: sh -c "python scripts/migrate.py && python scripts/seed.py"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    secrets: [mizan_db_password]
+    networks: [mizan_internal]
+    restart: "no"
+
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    secrets: [mizan_db_password]
+    volumes:
+      - uploads:/var/lib/mizan/uploads
+      - anchor:/var/lib/mizan
+      - backups:/app/backups
+    networks: [mizan_internal]
+
+secrets:
+  mizan_db_password:
+    file: ./secrets/mizan_db_password.txt
+
+volumes:
+  pgdata:
+  uploads:
+  anchor:
+  backups:
+
+networks:
+  mizan_internal:
+    internal: true

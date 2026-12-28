@@ -1,0 +1,30 @@
+[project]
+name = "mizan-os"
+version = "0.2.0-scaffold"
+description = "MIZAN OS - sovereign judicial document intelligence workbench (synthetic-data technical scaffold)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.14",
+  "uvicorn==0.34.3",
+  "pydantic==2.11.7",
+  "sqlalchemy==2.0.43",
+  "httpx==0.28.1",
+  "pyjwt==2.10.1",
+  "cryptography==45.0.7",
+  "python-multipart==0.0.20",
+  "psycopg[binary]==3.2.9",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.1"]
+frontend = ["nodejs-bin==0.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mizan]
+status = "technical-scaffold-not-production"
+migration_from_v0_2_0 = "pending: source repository absent; legacy pilot left intact"
+data = "synthetic-only"
