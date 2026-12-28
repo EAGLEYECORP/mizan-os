@@ -1,0 +1,33 @@
+# MIZAN OS — Registre des risques (proposition, non homologuée)
+
+Complément de `docs/THREAT_MODEL.md`, `docs/BLOCKED.md` et `docs/PLAN_GOUVERNEMENT.md`
+(dossier de conception §11 : « registre des risques »). Périmètre : socle synthétique et
+préparation des jalons G3–G5.
+
+**Échelle qualitative uniquement** (impact : Faible / Moyen / Fort / Critique ; probabilité :
+Faible / Moyenne / Élevée — **non estimée numériquement**, faute de retours métier réels).
+Un risque n'est « fermé » que par une preuve écrite et un responsable nommé, jamais par une
+déclaration dans le code. Aucune entrée ci-dessous ne constitue une analyse CNDP ou SSI.
+
+| ID | Risque | Impact | Prob. | Propriétaire | Contrôle présent dans le socle | Risque résiduel / mesure requise | Jalon |
+|---|---|---|---|---|---|---|---|
+| R-01 | Corpus non autorisé, obsolète ou non consolidé : citation d'un texte abrogé ou d'une version erronée | Critique | Élevée | DAJ + SGG | Modèle publication/effective/repeal/transitoire ; vérificateur indépendant ; `ABSTAIN_MISSING_SOURCE` / `REVIEW_REQUIRED` ; ambiguïtés explicites (`SYN-SRC-AMB-003`) | **B-01** : aucun texte réel ; LegiMaroc ne fournit ni état en vigueur ni licence de réutilisation en bloc. Exiger export officiel autorisé, manifeste, source de consolidation, validateurs DAJ | G3/G4 |
+| R-02 | Citation fabriquée ou non soutenue par le passage source | Critique | Moyenne | Équipe technique + DAJ | Vérification source/version approuvée + empreinte du passage + support de la citation ; tests d'abstention ; 0 référence inventée dans les tests | Vérifier les taux d'erreurs non détectées et de faux positifs sur dossiers réels en G3 ; relecture humaine obligatoire | G3 |
+| R-03 | Fuite interjuridictions ou accès à un dossier scellé | Critique | Moyenne | DSI + autorité judiciaire | Refus par défaut ; RBAC+ABAC sur juridiction/chambre/dossier/scellé vérifié avant chaque requête ; tests de déni | Filtrage applicatif : pas de RLS base de données ; à renforcer et auditer en W1/G4 | G3/G4 |
+| R-04 | Usurpation ou élévation de privilège via identité de développement | Critique | Moyenne | DSI + propriétaire IdP | `X-Mizan-Dev-User` uniquement si `MIZAN_AUTH_MODE=dev` ; OIDC vérifie clé locale et attributs provisionnés ; SAML échoue fermé ; aucun contournement en production | **B-02** : IdP, JWKS/métadonnées, mappage des rôles et protection du mode d'authentification à fournir ; retirer toute identité dev en G5 | G4/G5 |
+| R-05 | Sortie réseau non autorisée / exfiltration en mode souverain | Critique | Moyenne | DSI + SSI | Garde-fou applicatif des sockets (`MIZAN_SOVEREIGN=1`), aucun appel externe dans le code, réseau Compose interne, test dédié | **B-13** : le garde-fou Python ne remplace pas un pare-feu OS ; exiger filtrage de sortie et journalisation réseau | G4/G5 |
+| R-06 | OCR dégradé ou artefact inventé sur pièces réelles | Fort | Élevée | DSI + greffe | Échec visible (`ocr_failed` + erreur réelle), `OCR_LOW_CONF`, pas de complétion de mots, backend synthétique verrouillé par variable d'environnement | **B-05** : modèles `fra,ara` et scans autorisés hors ligne absents ; mesurer le taux d'erreur OCR en G3 et exiger contrôle humain | G3 |
+| R-07 | Injection de contenu dans une pièce ou une affirmation | Fort | Moyenne | Équipe technique | Documents traités comme données non fiables ; workflows déterministes ; schéma d'affirmations fixe ; tests d'injection | Une future génération par LLM exigerait une frontière de confiance et des tests dédiés | G3 |
+| R-08 | Export sans validation humaine ou sans séparation des responsabilités | Fort | Moyenne | Greffe + magistrats + DSI | Ticket de revue, séparation des rôles, habilitation élevée pour l'export, contrôle « toutes citations vérifiées », approbateur et SHA-256 enregistrés | Contrôle technique, non signature institutionnelle ; définir la procédure d'acte en G3/G4 | G3/G4 |
+| R-09 | Altération du journal d'audit ou perte de preuve | Fort | Faible | DSI + SSI | Table append-only (déclencheurs), chaîne de hachage UTC, ancrage fichier indépendant, `scripts/verify_audit.py` et `/api/audit/verify`, détails minimisés | Un administrateur local disposant des droits root peut réécrire base et ancrage ; exiger ancrage WORM/conservation indépendante | G4 |
+| R-10 | Déploiement PostgreSQL non vérifié, perte ou corruption de données | Fort | Moyenne | DSI | Migrations SQLite + Postgres fournies (`tsvector`/GIN), scripts de sauvegarde/restauration vérifiés en SQLite | **B-04** : Docker/Postgres absents sur l'hôte de livraison ; exiger migrations, sauvegarde chiffrée et exercice de reprise sur Postgres (RPO/RTO à convenir) | G4 |
+| R-11 | Secrets ou données nominatives exposés dans les logs, dépôt ou sauvegardes | Critique | Moyenne | DSI + CNDP | Aucun secret dans le dépôt ; secret fichier Compose ; logs content-free (identifiants uniquement) ; détails d'audit minimisés | **B-12** : KMS/gestionnaire de secrets, chiffrement au repos et des sauvegardes, rotation des clés à fournir ; **B-14** : purge/conservation non appliquée | G4 |
+| R-12 | Traitement de données personnelles sans base légale, DPIA ou avis CNDP | Critique | Élevée | CNDP + legal + DAJ | Séparation corpus public / dossiers privés, `docs/RETENTION.md` (proposition), absence totale de données réelles tant que non autorisées | **B-07/B-14** : aucune DPIA (Loi 09-08) ni calendrier de conservation approuvé ; aucune exploitation réelle avant décision écrite | G4 |
+| R-13 | Défaut de sécurité de l'infrastructure ou d'homologation | Critique | Élevée | SSI + DSI | `THREAT_MODEL.md`, contrôles applicatifs documentés, composants figés, vérifications automatisées | **B-08/B-15** : étude SSI (Loi 05-20), homologation, durcissement OS et dimensionnement matériel absents | G4 |
+| R-14 | Intégration judiciaire non contractée ou promesse de gain non mesurée | Moyen | Moyenne | Autorité judiciaire + comité | Aucune connexion MAHAKIM/KHADAMAT présumée ; `/api/stats` agrégé sans classement individuel ; hypothèse 2–3 h/jour explicitement non validée | **B-03/B-10/B-16** : contrat d'interface et pilote métier supervisé requis ; mesurer le temps par dossier, sans l'annoncer à l'avance | G3 |
+
+## Règles de gestion du registre
+
+1. Chaque risque « Critique » non mitigé par une preuve écrite **interdit** le passage au jalon suivant.
+2. Les corrections juridiques ou métier observées en G3 deviennent des tickets et des tests de régression avant G4 (`docs/TESTING.md`).
+3. Le registre est révisé à chaque jalon par le propriétaire nommé ; la version livrée ici est une proposition technique, pas une validation SSI/CNDP.

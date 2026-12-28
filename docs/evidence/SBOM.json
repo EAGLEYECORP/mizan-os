@@ -1,0 +1,88 @@
+{
+  "bomFormat": "MIZAN-SBOM",
+  "specVersion": "1.0",
+  "metadata": {
+    "component": {
+      "name": "mizan-os",
+      "version": "0.2.0-scaffold"
+    },
+    "dataset": "synthetic-only",
+    "note": "Declarative licence metadata from installed packages; requires legal review before production."
+  },
+  "components": [
+    {
+      "name": "cryptography",
+      "version": "45.0.7",
+      "purl": "pkg:pypi/cryptography@45.0.7",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "license_source": "metadata"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.115.14",
+      "purl": "pkg:pypi/fastapi@0.115.14",
+      "license": "MIT",
+      "license_source": "classifier"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "license": "BSD-3-Clause",
+      "license_source": "metadata"
+    },
+    {
+      "name": "psycopg",
+      "version": "3.2.9",
+      "purl": "pkg:pypi/psycopg@3.2.9",
+      "license": "GNU Lesser General Public License v3 (LGPLv3)",
+      "license_source": "metadata"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.11.7",
+      "purl": "pkg:pypi/pydantic@2.11.7",
+      "license": "MIT",
+      "license_source": "metadata"
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.10.1",
+      "purl": "pkg:pypi/pyjwt@2.10.1",
+      "license": "MIT",
+      "license_source": "metadata"
+    },
+    {
+      "name": "pytest",
+      "version": "8.4.1",
+      "purl": "pkg:pypi/pytest@8.4.1",
+      "license": "MIT",
+      "license_source": "metadata"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.20",
+      "purl": "pkg:pypi/python-multipart@0.0.20",
+      "license": "Apache-2.0",
+      "license_source": "metadata"
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.0.43",
+      "purl": "pkg:pypi/sqlalchemy@2.0.43",
+      "license": "MIT",
+      "license_source": "metadata"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.34.3",
+      "purl": "pkg:pypi/uvicorn@0.34.3",
+      "license": "BSD-3-Clause",
+      "license_source": "metadata"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "unknown_licenses": []
+  }
+}
