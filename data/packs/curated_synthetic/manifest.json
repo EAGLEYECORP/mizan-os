@@ -1,0 +1,57 @@
+{
+  "entries": [
+    {
+      "domain": "procedure",
+      "effective_from": "2024-01-01",
+      "effective_to": "2030-12-31",
+      "file": "texts/SYN-SRC-PACK-001.fr.txt",
+      "lang": "fr",
+      "provenance": {
+        "in_force_status": "APPROVED_SYNTHETIC_FIXTURE",
+        "licence": "SYNTHETIC_FIXTURE_ONLY",
+        "note": "Fictional curated fixture; not Moroccan law.",
+        "origin": "SYNTHETIC_NATIONAL_LIBRARY_PACK",
+        "reviewer": "dev-daj"
+      },
+      "reference": "MIZAN-SYN-CODE-001",
+      "sha256": "b7dd5aba48cfc2ad223cc84eb729e999e189dc80164329441d77772f0c9bd570",
+      "source_id": "SYN-SRC-PACK-001",
+      "title_ar": "مدونة الإجراءات التركيبية — المادة 1 (حزمة منسقة)",
+      "title_fr": "Code synthétique de procédure — article 1 (pack curaté)",
+      "version_date": "2024-01-01",
+      "version_id": "SYN-VER-PACK-001-V1",
+      "version_label": "v1"
+    },
+    {
+      "domain": "procedure",
+      "effective_from": "2024-06-01",
+      "effective_to": "2030-12-31",
+      "file": "texts/SYN-SRC-PACK-002.ar.txt",
+      "lang": "ar",
+      "provenance": {
+        "in_force_status": "APPROVED_SYNTHETIC_FIXTURE",
+        "licence": "SYNTHETIC_FIXTURE_ONLY",
+        "note": "Fictional curated fixture; not Moroccan law.",
+        "origin": "SYNTHETIC_NATIONAL_LIBRARY_PACK",
+        "reviewer": "dev-daj"
+      },
+      "reference": "MIZAN-SYN-CODE-002",
+      "sha256": "733d75746e59ad9dbf48a95b0980dff73f3838a99ea281a28ad632df0d1959fc",
+      "source_id": "SYN-SRC-PACK-002",
+      "title_ar": "مدونة الإجراءات التركيبية — النسخة العربية (حزمة منسقة)",
+      "title_fr": "Code synthétique de procédure — نسخة عربية (pack curaté)",
+      "version_date": "2024-06-01",
+      "version_id": "SYN-VER-PACK-002-V1",
+      "version_label": "v1"
+    }
+  ],
+  "label_ar": "حزمة تركيبية منسقة ومتحقق منها بالبصمة",
+  "label_fr": "Pack curaté synthétique vérifié par empreintes",
+  "note": "Curated synthetic fixture only; not an authorised national corpus.",
+  "pack_id": "SYN-PACK-CURATED-001",
+  "reviewed_at": "2026-12-24T00:00:00Z",
+  "reviewer": "dev-daj",
+  "source_class": "VERIFIED_OFFICIAL",
+  "source_system": "SYNTHETIC_NATIONAL_LIBRARY_PACK",
+  "synthetic": true
+}

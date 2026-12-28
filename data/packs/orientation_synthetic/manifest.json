@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "domain": "substantive",
+      "file": "texts/SYN-ORIENT-1912.fr.txt",
+      "lang": "fr",
+      "provenance": {
+        "in_force_status": "UNKNOWN",
+        "licence": "NO_BULK_LICENCE",
+        "note": "Fictional orientation fixture; not Moroccan law.",
+        "ocr_quality": "UNVERIFIED",
+        "origin": "SYNTHETIC_LEGIMAROC_STYLE_INDEX"
+      },
+      "reference": "MIZAN-SYN-BO-1912-014",
+      "sha256": "a234b976ea1b1ba349e3bc9be0d2120cc63503e8b052815935f4ffac7af64a71",
+      "source_id": "SYN-ORIENT-1912",
+      "title_ar": "الجريدة الرسمية التركيبية — توجيه 1912",
+      "title_fr": "Bulletin officiel synthétique — orientation 1912",
+      "version_date": "1912-09-01",
+      "version_id": "SYN-ORIENT-1912-V1",
+      "version_label": "1912-09-01"
+    },
+    {
+      "domain": "procedure",
+      "file": "texts/SYN-ORIENT-1996.ar.txt",
+      "lang": "ar",
+      "provenance": {
+        "in_force_status": "UNKNOWN",
+        "licence": "NO_BULK_LICENCE",
+        "note": "Fictional orientation fixture; not Moroccan law.",
+        "ocr_quality": "UNVERIFIED",
+        "origin": "SYNTHETIC_LEGIMAROC_STYLE_INDEX"
+      },
+      "reference": "MIZAN-SYN-BO-1996-088",
+      "sha256": "4ca6a4969bbcc0528cef86460e987c25bca1d30d7bf607b9e4fbf649cf762a64",
+      "source_id": "SYN-ORIENT-1996",
+      "title_ar": "الجريدة الرسمية التركيبية — توجيه 1996",
+      "title_fr": "Bulletin officiel synthétique — orientation 1996",
+      "version_date": "1996-04-12",
+      "version_id": "SYN-ORIENT-1996-V1",
+      "version_label": "1996-04-12"
+    }
+  ],
+  "label_ar": "حزمة توجيه تركيبية (نمط ليغيمراك) — غير ملزمة",
+  "label_fr": "Pack synthétique d’orientation (style LegiMaroc) — nonOpposable",
+  "note": "Discovery only. Never cite as legal authority. Not Moroccan law.",
+  "pack_id": "SYN-PACK-ORIENT-001",
+  "source_class": "ORIENTATION",
+  "source_system": "SYNTHETIC_LEGIMAROC_STYLE_ORIENTATION",
+  "synthetic": true
+}
